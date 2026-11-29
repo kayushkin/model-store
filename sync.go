@@ -11,12 +11,13 @@ import (
 	"unicode/utf8"
 )
 
-// The two paginated providers' base endpoints live here so a test can point
-// syncAnthropic and syncGoogle at a stand-in server and read back what actually
-// went on the wire. Overriding one is a test-only affordance; nothing in the
+// Each provider's models endpoint lives here so a test can point its sync at a
+// stand-in server, read back what went on the wire, and check what the sync
+// wrote to the store. Overriding one is a test-only affordance; nothing in the
 // package writes them.
 var (
 	anthropicModelsEndpoint = "https://api.anthropic.com/v1/models"
+	openaiModelsEndpoint    = "https://api.openai.com/v1/models"
 	googleModelsEndpoint    = "https://generativelanguage.googleapis.com/v1beta/models"
 )
 
@@ -204,7 +205,7 @@ func startsWithDigit(text string) bool {
 func (s *Store) syncOpenAI(apiKey string) (*SyncResult, error) {
 	result := &SyncResult{Provider: "openai"}
 
-	req, err := http.NewRequest("GET", "https://api.openai.com/v1/models", nil)
+	req, err := http.NewRequest("GET", openaiModelsEndpoint, nil)
 	if err != nil {
 		result.Err = err
 		return result, err

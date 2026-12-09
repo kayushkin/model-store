@@ -1,5 +1,7 @@
 # model-store
 
+> **Archived on 2026-12-09.** This code moved into [llm-bridge-server](https://github.com/kayushkin/llm-bridge-server) on 2026-12-02 and lives at [`internal/agents/models`](https://github.com/kayushkin/llm-bridge-server/tree/main/internal/agents/models), with the aiauth command at [`internal/agents/models/cmd/aiauth`](https://github.com/kayushkin/llm-bridge-server/tree/main/internal/agents/models/cmd/aiauth). Make changes there; this repository is read-only.
+
 Centralized model registry for AI agents. Tracks providers, models, aliases, pricing, and health — shared across the [llm-bridge](https://github.com/kayushkin/llm-bridge) ecosystem and any other consumer.
 
 One SQLite database at `~/.config/model-store/store.db`. Import the Go library directly, use the `ms` CLI, or run `ms serve` for the HTTP API on `:8155` (what `model-store.service` does).
